@@ -1,0 +1,145 @@
+Enhanced MVP Specification for AI Model: Real-time Object Tracking for "Trash"
+
+Project Name: Smart Trash Tracker (Enhanced MVP)
+
+Objective: Develop a Python application that uses a local PC's webcam to:
+
+Detect specific common "trash" items (e.g., bottles, cups, bowls) in real-time.
+
+Track the movement of these detected objects.
+
+Determine if a tracked object is entering a pre-defined "trash can region of interest" (ROI).
+
+Log these "trash disposed" events to a file.
+
+I. Core Functionality (Object Detection, Tracking, ROI Interaction, Logging)
+
+Webcam Integration:
+
+Access the default webcam (camera index 0).
+
+Robust error handling for webcam availability.
+
+Real-time Object Detection:
+
+Utilize a pre-trained, lightweight deep learning model (e.g., MobileNet-SSD) to detect general objects from the COCO dataset.
+
+Focus on detecting specific object classes that commonly represent "trash" (e.g., bottle, cup, bowl, etc. - the AI model should select a reasonable subset from COCO classes).
+
+Display bounding boxes and labels for detected "trash" objects on the live feed.
+
+Object Tracking (Simplified):
+
+Once an object is detected, its bounding box and class ID should be maintained across a few frames to give a sense of continuous tracking. (For this MVP, a simple temporal association based on proximity might suffice, not necessarily a full-blown Kalman filter or dedicated tracking algorithm.)
+
+"Trash Can" Region of Interest (ROI):
+
+Define a configurable rectangular ROI on the screen that represents the location of the virtual "trash can."
+
+Visually display this ROI on the webcam feed.
+
+"Trash Disposed" Logic:
+
+An event is triggered if a detected and tracked "trash" object enters the defined "Trash Can ROI."
+
+A cooldown period for logging "disposed" events for the same object should be implemented.
+
+Event Logging:
+
+Log timestamped events when "trash disposed" is detected.
+
+Log entries should include date, time, the type of object detected, and confirmation of entering the ROI.
+
+Logs must be written to disposal_log.txt within a dedicated disposal_logs folder.
+
+Print log entries to the console.
+
+Visual Feedback:
+
+One main OpenCV window: "Smart Trash Tracker Feed".
+
+This window displays the live webcam feed with:
+
+Bounding boxes and labels for detected "trash" objects.
+
+The outlined "Trash Can ROI."
+
+A prominent on-screen message (e.g., "TRASH DISPOSED!") when a disposal event is logged.
+
+Allow the user to quit by pressing 'q'.
+
+II. Deliverables from AI Model (Output Format)
+
+The AI model should provide the following, structured clearly:
+
+README.md file:
+
+Project title and brief description.
+
+"Requirements" section:
+
+Operating System compatibility (Windows, Linux, macOS).
+
+Python 3.x.
+
+Webcam.
+
+Specific mention of the pre-trained model files required and where they should be placed.
+
+"Setup Instructions" section:
+
+Step-by-step guide for installing Python (if not present).
+
+Step-by-step guide for installing opencv-python and numpy using pip.
+
+Instructions to download the necessary pre-trained model files (e.g., .prototxt and .caffemodel for MobileNet-SSD, or .cfg and .weights for YOLO-Tiny). Provide example links/search terms for these.
+
+Instructions to place the model files in the correct directory.
+
+Instructions to download/copy the provided script files.
+
+"How to Run" section:
+
+Command to execute the main Python script.
+
+Instructions on how to quit the application.
+
+"Configuration" section:
+
+Explain configurable parameters within smart_trash_tracker.py (e.g., CAMERA_INDEX, CONF_THRESHOLD, TRASH_CAN_ROI, DISPOSAL_COOLDOWN_SECONDS, and how to adjust TARGET_CLASS_IDS).
+
+"Output" section:
+
+Describe the disposal_logs folder and disposal_log.txt file.
+
+Mention the single display window.
+
+smart_trash_tracker.py file:
+
+The complete Python code implementing the enhanced functionality described in Section I.
+
+All configurable parameters should be clearly defined at the top of the script.
+
+Comments should explain key parts of the code, especially model loading and detection logic.
+
+The code should include the list of class names used by the chosen model to map IDs to human-readable labels.
+
+run.bat (for Windows) / run.sh (for Linux/macOS) file:
+
+Simple scripts to execute smart_trash_tracker.py.
+
+III. Constraints & Assumptions for AI Model
+
+Target User: A user comfortable with basic command-line operations and file management.
+
+Environment: Standard PC desktop/laptop with a decent CPU (or optionally a GPU, but not required for MobileNet-SSD).
+
+Model Choice: Prioritize MobileNet-SSD (Caffe or TensorFlow version) for its efficiency and widespread support in OpenCV's DNN module. If not feasible, then a tiny-YOLO variant. The AI model should choose and specify one.
+
+Pre-trained Model: The AI model should assume the user will download existing pre-trained model weights. It does not need to train a custom model.
+
+Simplified Tracking: Focus on frame-by-frame detection and basic temporal association for "tracking" rather than complex multi-object tracking algorithms for this MVP.
+
+Cross-Platform: Instructions and scripts should cater to Windows, Linux, and macOS.
+
+This enhanced MVP will bring the project significantly closer to the "smart trash can" vision by adding intelligent object recognition and interaction with a virtual trash zone.

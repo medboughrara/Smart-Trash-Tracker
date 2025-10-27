@@ -1,0 +1,129 @@
+
+MVP Specification for AI Model: Local Motion Detector Setup
+
+Project Name: Local Motion Detector & Logger
+
+Objective: Create a self-contained Python script that utilizes the local PC's webcam to detect significant motion and logs these events to a text file. The AI model needs to provide all necessary files, installation instructions, and a run script for a user to set up and execute this project from scratch on a Windows/Linux/macOS PC.
+
+I. Core Functionality (Motion Detection & Logging)
+
+Webcam Integration:
+
+The script must access the default webcam (camera index 0).
+
+It should handle potential errors if the webcam is not found or is in use.
+
+Motion Detection:
+
+Utilize OpenCV's absdiff and threshold methods (background subtraction) to identify areas of significant pixel change between consecutive frames.
+
+Employ Gaussian blur to reduce noise and dilate to merge small motion areas.
+
+Define a MIN_AREA threshold to filter out insignificant noise.
+
+Event Logging:
+
+When motion exceeding MIN_AREA is detected, log a timestamped event.
+
+Events should include the date, time, and a brief description (e.g., "Significant motion detected.").
+
+Implement a MOTION_COOLDOWN_SECONDS to prevent continuous logging during prolonged motion.
+
+Output:
+
+Logs must be written to a text file named motion_log.txt within a dedicated folder (e.g., motion_logs).
+
+The script should also print log entries to the console.
+
+Visual Feedback (Optional but Recommended for MVP):
+
+Display two OpenCV windows:
+
+"Original Feed": Live webcam feed with bounding boxes drawn around detected motion.
+
+"Thresholded Motion": A black and white image showing the areas of detected change.
+
+Allow the user to quit the application by pressing the 'q' key.
+
+II. Deliverables from AI Model (Output Format)
+
+The AI model should provide the following, structured clearly:
+
+README.md file:
+
+Project title and brief description.
+
+"Requirements" section:
+
+Operating System compatibility (Windows, Linux, macOS).
+
+Python 3.x.
+
+Webcam.
+
+"Setup Instructions" section:
+
+Step-by-step guide for installing Python (if not present).
+
+Step-by-step guide for installing opencv-python and numpy using pip.
+
+Instructions to download/copy the provided script files.
+
+"How to Run" section:
+
+Command to execute the main Python script.
+
+Instructions on how to quit the application.
+
+"Configuration" section:
+
+Explain the configurable parameters within motion_detector.py (e.g., MIN_AREA, CAMERA_INDEX, MOTION_COOLDOWN_SECONDS, THRESHOLD_DELTA, BLUR_SIZE) and their purpose.
+
+"Output" section:
+
+Describe the motion_logs folder and motion_log.txt file.
+
+Mention the two display windows.
+
+motion_detector.py file:
+
+The complete Python code implementing the core functionality described in Section I.
+
+All configurable parameters should be clearly defined at the top of the script.
+
+Comments should explain key parts of the code.
+
+run.bat (for Windows) / run.sh (for Linux/macOS) file:
+
+A simple script that can be double-clicked (or executed from terminal) to run motion_detector.py. This provides a user-friendly entry point.
+
+The script should ensure Python is called correctly.
+
+III. Constraints & Assumptions for AI Model
+
+Target User: A non-technical user who can follow clear, step-by-step instructions.
+
+Environment: Standard PC desktop/laptop with a built-in or USB webcam.
+
+No Deep Learning: For this MVP, avoid deep learning models. Stick to classical computer vision for motion detection (background subtraction). This simplifies requirements and setup.
+
+Self-Contained: All necessary information and files should be provided by the AI model's output.
+
+Cross-Platform: Instructions and scripts should ideally cater to Windows, Linux, and macOS where feasible.
+
+Expected Output Structure from AI Model:
+
+code
+Code
+download
+content_copy
+expand_less
+[README.md content]
+
+[motion_detector.py content]
+
+[run.bat content (Windows)]
+
+[run.sh content (Linux/macOS)]
+
+This MVP specification provides a clear set of tasks for the AI model to generate a complete, runnable solution for local motion detection and logging.
